@@ -1,0 +1,421 @@
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "tailwindcss";
+
+:root {
+  /* Core Purple Night-Sky Palette */
+  --purple-950: #12092a;
+  --purple-900: #241046;
+  --purple-800: #381b66;
+  --purple-700: #542c82;
+  --purple-600: #7441a0;
+  --purple-500: #8a54be;
+  --lavender-400: #b88de5;
+  --lavender-300: #d5bef1;
+  --lavender-200: #e8d8fa;
+  --lavender-100: #f3ecfc;
+
+  /* Compatibility aliases across workspace components */
+  --brand: #7441a0;
+  --brand-hover: #5b2f82;
+  --brand-accent: #a860b9;
+  --lavender-hover-bg: #f3ecfc;
+
+  /* Readable data-surface neutrals */
+  --bg: #12092a;
+  --surface-0: #ffffff;
+  --surface-1: #faf8fd;
+  --surface-2: #f4effa;
+  --surface-3: #ece5f5;
+  --border: #e4dcf0;
+  --border-input: #cfc3e2;
+
+  /* Text */
+  --text-primary: #192839;
+  --text-body: #323232;
+  --text-secondary: #545454;
+  --text-muted: #666375;
+
+  /* Glassmorphism Hierarchy */
+  --glass-nav-bg: rgba(20, 10, 44, 0.50);
+  --glass-nav-bg-scrolled: rgba(18, 9, 38, 0.90);
+  --glass-nav-border: rgba(232, 216, 250, 0.22);
+
+  --glass-hero-bg: rgba(32, 15, 62, 0.48);
+  --glass-hero-border: rgba(232, 216, 250, 0.26);
+  --glass-hero-shadow:
+    0 20px 56px rgba(8, 3, 22, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+
+  --glass-card-bg: rgba(22, 10, 46, 0.58);
+  --glass-card-border: rgba(232, 216, 250, 0.20);
+  --glass-card-shadow:
+    0 18px 48px rgba(8, 3, 22, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+  --glass-data-bg: rgba(255, 255, 255, 0.95);
+  --glass-data-border: rgba(232, 216, 250, 0.48);
+
+  --glass-footer-bg: rgba(18, 9, 38, 0.68);
+  --glass-footer-border: rgba(232, 216, 250, 0.22);
+  --footer-ink-muted: #e8d8fa;
+  --footer-ink-dim: #cab2e6;
+
+  /* Semantic states */
+  --rust-dot: #e07000;
+  --rust-500: #a75707;
+  --rust-600: #864606;
+  --rust-tint: #fff6ed;
+  --rust-border: #fed7aa;
+
+  --success: #15803d;
+  --success-dot: #16a34a;
+  --success-tint: #ecfdf3;
+  --success-border: #bbf7d0;
+  --error: #de1818;
+  --error-tint: #fef2f2;
+  --error-border: #fecaca;
+
+  /* Fonts */
+  --font-sans: "Geist Variable", "Geist", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Weighted motion curve */
+  --ease-weighted: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--lavender-400);
+    outline-offset: 2px;
+  }
+}
+
+/* Named semantic typography styles mapped strictly to Tailwind default scale steps */
+.heading-1 { font-size: 3.75rem; line-height: 1; font-weight: 600; letter-spacing: -0.03em; }
+.heading-2 { font-size: 3rem; line-height: 1; font-weight: 600; letter-spacing: -0.03em; }
+.heading-3 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -0.025em; }
+.heading-4 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; letter-spacing: -0.02em; }
+.heading-5 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; letter-spacing: -0.02em; }
+.heading-6 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.015em; }
+
+.title-1 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; letter-spacing: -0.01em; }
+.title-2 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; letter-spacing: -0.01em; }
+.title-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
+.title-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+.title-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+
+.body-1 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.body-2 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
+.body-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
+.body-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+.body-5 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+.body-6 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+
+.button-lg { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
+.button-md { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.button-sm { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+.button-xsm { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+
+.caption-1 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+.caption-2 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+.caption-3 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+.caption-4 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+.caption-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 400; }
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-gradient-text {
+  background: linear-gradient(90deg, #ffffff 0%, #e8d8fa 46%, #d4a6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Dark translucent glass layers (navigation, hero panel, outer section containers, footer) */
+.glass-nav {
+  background-color: var(--glass-nav-bg);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--glass-nav-border);
+  box-shadow: 0 8px 28px rgba(8, 3, 22, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+.glass-nav--scrolled {
+  background-color: var(--glass-nav-bg-scrolled);
+  border-color: rgba(232, 216, 250, 0.28);
+  box-shadow: 0 14px 36px rgba(8, 3, 22, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.glass-panel {
+  background-color: var(--glass-hero-bg);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--glass-hero-border);
+  box-shadow: var(--glass-hero-shadow);
+}
+
+.glass-card {
+  background-color: var(--glass-card-bg);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid var(--glass-card-border);
+  box-shadow: var(--glass-card-shadow);
+}
+
+.glass-data-surface {
+  background-color: var(--glass-data-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-data-border);
+  box-shadow: 0 10px 30px rgba(10, 4, 24, 0.18);
+}
+
+.glass-pill {
+  background-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(232, 216, 250, 0.26);
+}
+
+.glass-footer {
+  background-color: var(--glass-footer-bg);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--glass-footer-border);
+  box-shadow: 0 20px 60px rgba(8, 3, 22, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+/* Liquid / Crystal Glass UI buttons using SVG displacement filter */
+.glass-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9999px;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid rgba(255, 255, 255, 0.50);
+  transition:
+    transform 300ms var(--ease-weighted),
+    opacity 300ms var(--ease-weighted),
+    border-color 300ms var(--ease-weighted),
+    box-shadow 300ms var(--ease-weighted),
+    background-color 300ms var(--ease-weighted);
+}
+
+.glass-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  backdrop-filter: url(#glass) blur(10px) saturate(155%);
+  -webkit-backdrop-filter: blur(12px) saturate(155%);
+}
+
+.glass-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.glass-button > * {
+  position: relative;
+  z-index: 2;
+}
+
+.glass-button--purple {
+  background: linear-gradient(135deg, #9b64d4 0%, #7441a0 58%, #5b2f82 100%);
+  color: #ffffff;
+  border-color: rgba(232, 216, 250, 0.56);
+  box-shadow:
+    0 8px 24px rgba(18, 8, 42, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.52);
+}
+
+.glass-button--purple:hover:not(:disabled) {
+  background: linear-gradient(135deg, #a874de 0%, #814bb0 58%, #673691 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 28px rgba(18, 8, 42, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.66);
+}
+
+.glass-button--brand {
+  background-color: rgba(116, 65, 160, 0.94);
+  color: #ffffff;
+  border-color: rgba(232, 216, 250, 0.44);
+  box-shadow:
+    0 6px 18px rgba(18, 8, 42, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.glass-button--brand:hover:not(:disabled) {
+  background-color: rgba(91, 47, 130, 0.98);
+  transform: translateY(-1px);
+}
+
+.glass-button--light {
+  background-color: rgba(255, 255, 255, 0.90);
+  color: var(--text-primary);
+  border-color: rgba(116, 65, 160, 0.22);
+  box-shadow:
+    0 2px 10px rgba(18, 8, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.glass-button--light:hover:not(:disabled) {
+  background-color: #f3ecfc;
+  border-color: rgba(116, 65, 160, 0.45);
+  color: var(--brand-hover);
+  transform: translateY(-1px);
+}
+
+.glass-button--dark {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(232, 216, 250, 0.34);
+  box-shadow:
+    0 6px 20px rgba(8, 3, 22, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.40);
+}
+
+.glass-button--dark:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(232, 216, 250, 0.62);
+  transform: translateY(-1px);
+}
+
+.glass-button:active:not(:disabled) {
+  transform: scale(0.98) translateY(1px);
+}
+
+.glass-button:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.purple-focus-ring:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(116, 65, 160, 0.16);
+}
+
+/* Entrance and foreground micro-float animations (never applied to background) */
+.motion-enter {
+  animation: fs-rise 600ms var(--ease-weighted) both;
+}
+
+.float-code {
+  animation: float-code 9s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(232, 216, 250, 0.30) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+@keyframes fs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-code {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -6px, 0); }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  background: var(--purple-900);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  left: 16px;
+}
+
+/* Soft vertical edge feather on narrow mobile matching exact artwork edges (zero transform) */
+@media (max-width: 639px) {
+  .global-bg-primary {
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000000 18%,
+      #000000 82%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000000 18%,
+      #000000 82%,
+      transparent 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .motion-enter { animation: fs-fade 250ms ease both; }
+  .float-code { animation: none; transform: none; }
+  .glass-button,
+  .glass-button:hover:not(:disabled),
+  .glass-button:active:not(:disabled) {
+    transform: none;
+    transition: opacity 200ms ease, background-color 200ms ease, border-color 200ms ease;
+  }
+}
+
+@keyframes fs-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

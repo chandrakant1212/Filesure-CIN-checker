@@ -1,0 +1,21 @@
+Company or Entity Name,CIN / LLPIN / FCRN,Notes
+Reliance Industries Limited,L17110MH1973PLC019786,Listed public company (NIC 2004)
+Filesure India Private Limited,U62013MH2023PTC411571,Unlisted private company (NIC 2008)
+Tata Consultancy Services Limited,L22210MH1995PLC084781,Listed IT leader
+Bombay Dyeing and Mfg Co Ltd,L17120MH1879PLC000037,Pre 1900 real incorporation
+Adhirajheights Private Limited,U41000MR2026PTC477199,2026 RoC Mumbai II split code (MR)
+Fabrixon Enterprises Private Limited,U25999PN2026PTC256295,2026 RoC Pune code (PN)
+All In One Associates LLP,AAI-2736,Valid LLPIN containing letter I
+N G V R and Company LLP,AAO-4093,Valid LLPIN containing letter O
+Recent 2026 LLP,ACB-7596,Valid domestic LLPIN
+Foreign Branch Example,F04662,Valid Foreign Company Registration Number
+Invalid Pre 2014 OPC,U74999MH2010OPC123456,OPC did not exist before 1 April 2014
+Invalid Listed OPC,L74999DL2020OPC001234,OPC cannot be publicly listed
+Listed Section 8 NPL,L85110MH2019NPL098765,Strict review: NPL equity listing anomaly
+All Zero CIN Serial,U62013MH2023PTC000000,Strict serial review failure
+All Zero LLPIN Serial,AAI-0000,Strict serial review failure
+All Zero FCRN Serial,F00000,Strict serial review failure
+Missing Hyphen LLPIN,AAA1234,Fixable format error
+Fake Noida State Code,U72900NO2024PTC123456,Noida uses UP not NO
+Legacy Orissa State Code,U01403OR2012PTC014521,Legacy OR replaced by OD
+Duplicate Reliance,l17110mh1973plc019786,Lowercase duplicate of line 2
