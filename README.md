@@ -10,10 +10,12 @@ A fast, browser-only web application to validate and decode Indian **Corporate I
 | Deliverable | Link |
 | --- | --- |
 | **Live App** | [filesure-cin-checker-red.vercel.app](https://filesure-cin-checker-red.vercel.app/) |
+| **Video Explanation** | [Watch Demo Video](https://drive.google.com/file/d/1Q9jKIQf054R_9L-b9JqgBDE8x34qOXqm/view?usp=drive_link) |
 | **Foreign Company (`/fcrn`) Route** | [filesure-cin-checker-red.vercel.app/fcrn](https://filesure-cin-checker-red.vercel.app/fcrn) |
 | **Code Repository** | [github.com/chandrakant1212/Filesure-CIN-checker](https://github.com/chandrakant1212/Filesure-CIN-checker) |
-| **AI Chat History (unedited)** | [`./ai-chats/`](https://github.com/chandrakant1212/Filesure-CIN-checker/tree/main/ai-chats) — start with [`conversation-readable.md`](./ai-chats/conversation-readable.md) |
+| **AI Chat History (unedited)** | [`./ai-chats/`](https://github.com/chandrakant1212/Filesure-CIN-checker/tree/main/ai-chats) · Start with [`conversation-readable.md`](./ai-chats/conversation-readable.md) |
 | **Demo Upload Fixtures** | [`samples/demo-batch.csv`](./samples/demo-batch.csv) · [`samples/demo-batch.txt`](./samples/demo-batch.txt) |
+
 
 ---
 
